@@ -261,28 +261,13 @@
         <div class="gallery-item">Plant / Garden [Add Image]</div>
       </div>
     </section>
-    <section id="gallery">
+  <section id="gallery">
   <h2>My Shell Collection</h2>
   <p>Use the arrows to flip through my collection!</p>
 
   <div class="slider-container">
-    <!-- Slide 1 -->
-    <div class="slide active">
-      <img src="shell1.jpg" alt="Shell 1">
-      <div class="caption">Spotted Cone Shell</div>
-    </div>
-
-    <!-- Slide 2 -->
-    <div class="slide">
-      <img src="shell2.jpg" alt="Shell 2">
-      <div class="caption">Spiral Nautilus Shell</div>
-    </div>
-
-    <!-- Slide 3 -->
-    <div class="slide">
-      <img src="shell3.jpg" alt="Shell 3">
-      <div class="caption">Scallop Shell</div>
-    </div>
+    <!-- JavaScript will insert all 22 shell images here automatically -->
+    <div id="slides-wrapper"></div>
 
     <!-- Navigation Buttons -->
     <button class="prev" onclick="changeSlide(-1)">❮</button>
@@ -296,8 +281,28 @@
   </footer>
 
   <script>
+  const startNum = 6377;
+  const endNum = 6398;
+  const wrapper = document.getElementById('slides-wrapper');
+
+  // 1. Automatically create slides for IMG_6377.JPG through IMG_6398.JPG
+  for (let i = startNum; i <= endNum; i++) {
+    const slideDiv = document.createElement('div');
+    slideDiv.className = i === startNum ? 'slide active' : 'slide';
+
+    const imgName = `IMG_${i}.JPG`;
+
+    slideDiv.innerHTML = `
+      <img src="${imgName}" alt="Shell Shell Photo ${imgName}">
+      <div class="caption">Shell ${i - startNum + 1} of ${endNum - startNum + 1} (${imgName})</div>
+    `;
+
+    wrapper.appendChild(slideDiv);
+  }
+
+  // 2. Slider Logic & Timer
   let currentSlide = 0;
-  const slides = document.querySelectorAll('.slide');
+  let slides = document.querySelectorAll('.slide');
   let slideTimer;
 
   function showSlide(index) {
@@ -308,14 +313,13 @@
 
   function changeSlide(direction) {
     showSlide(currentSlide + direction);
-    resetTimer(); // Restart the 3-second timer when user clicks a button
+    resetTimer();
   }
 
-  // Auto-cycle function
   function startTimer() {
     slideTimer = setInterval(() => {
       showSlide(currentSlide + 1);
-    }, 3000); // 3000ms = 3 seconds
+    }, 3000); // Cycles every 3 seconds
   }
 
   function resetTimer() {
@@ -323,7 +327,7 @@
     startTimer();
   }
 
-  // Start automatic sliding on page load
+  // Start auto-play on load
   startTimer();
 </script>
 
