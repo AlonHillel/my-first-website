@@ -5,6 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alon Hillel | Personal Site</title>
   <style>
+    .slider-container {
+  position: relative;
+  max-width: 600px;
+  margin: 20px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  background-color: #000;
+}
+
+.slide {
+  display: none;
+  position: relative;
+  text-align: center;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  display: block;
+}
+
+.caption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 10px;
+  font-size: 1rem;
+}
+
+/* Prev & Next Buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 12px 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  background-color: rgba(0, 0, 0, 0.4);
+  border: none;
+  border-radius: 50%;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
     :root {
       --primary: #2d6a4f;
       --secondary: #1b4332;
@@ -197,17 +257,75 @@
       <h2>Photo Gallery</h2>
       <p>Here are some photos of my projects and collections!</p>
       <div class="gallery">
-        <!-- To add real pictures, replace these divs with: <img src="picture_name.jpg" alt="Description"> -->
-        <div class="gallery-item">Shell Collection [Add Image]</div>
         <div class="gallery-item">Art Project [Add Image]</div>
         <div class="gallery-item">Plant / Garden [Add Image]</div>
       </div>
     </section>
+    <section id="gallery">
+  <h2>My Shell Collection</h2>
+  <p>Use the arrows to flip through my collection!</p>
+
+  <div class="slider-container">
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <img src="shell1.jpg" alt="Shell 1">
+      <div class="caption">Spotted Cone Shell</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <img src="shell2.jpg" alt="Shell 2">
+      <div class="caption">Spiral Nautilus Shell</div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <img src="shell3.jpg" alt="Shell 3">
+      <div class="caption">Scallop Shell</div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button class="prev" onclick="changeSlide(-1)">❮</button>
+    <button class="next" onclick="changeSlide(1)">❯</button>
+  </div>
+</section>
   </div>
 
   <footer>
     <p>© Created by Alon Hillel | Built with HTML & CSS</p>
   </footer>
+
+  <script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  let slideTimer;
+
+  function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    currentSlide = (index + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }
+
+  function changeSlide(direction) {
+    showSlide(currentSlide + direction);
+    resetTimer(); // Restart the 3-second timer when user clicks a button
+  }
+
+  // Auto-cycle function
+  function startTimer() {
+    slideTimer = setInterval(() => {
+      showSlide(currentSlide + 1);
+    }, 3000); // 3000ms = 3 seconds
+  }
+
+  function resetTimer() {
+    clearInterval(slideTimer);
+    startTimer();
+  }
+
+  // Start automatic sliding on page load
+  startTimer();
+</script>
 
 </body>
 </html>
