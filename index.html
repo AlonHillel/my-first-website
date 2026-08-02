@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alon Hillel | Personal Site</title>
+  <style>
+    :root {
+      --primary: #2d6a4f;
+      --secondary: #1b4332;
+      --accent: #d8f3dc;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #212529;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    nav {
+      background-color: var(--secondary);
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    nav a:hover {
+      background-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-top: 5px solid var(--primary);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .gallery-item {
+      background-color: #e9ecef;
+      border-radius: 8px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6c757d;
+      font-weight: 500;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #6c757d;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hi, I'm Alon Hillel! 👋</h1>
+    <p>Welcome to my personal website where I share my hobbies and discoveries.</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#interests">My Interests</a>
+    <a href="#gallery">Gallery</a>
+  </nav>
+
+  <div class="container">
+    <section id="about">
+      <h2>About Me</h2>
+      <p style="margin-top: 10px; font-size: 1.1rem;">
+        I enjoy exploring nature, studying history, practicing martial arts, and creating art!
+      </p>
+    </section>
+
+    <hr style="margin: 40px 0; border: none; border-top: 1px solid #dee2e6;" />
+
+    <section id="interests">
+      <h2>Things I'm Passionate About</h2>
+      <div class="grid">
+        
+        <div class="card">
+          <h3>🐚 Shells</h3>
+          <p>Collecting, classifying, and studying unique seashell patterns from around the world.</p>
+        </div>
+
+        <div class="card">
+          <h3>📜 History</h3>
+          <p>Learning about ancient civilizations, historic battles, and fascinating eras of the past.</p>
+        </div>
+
+        <div class="card">
+          <h3>🎨 Art</h3>
+          <p>Drawing, painting, and designing visual creations and projects.</p>
+        </div>
+
+        <div class="card">
+          <h3>🥋 Martial Arts</h3>
+          <p>Building focus, discipline, agility, and self-defense skills through training.</p>
+        </div>
+
+        <div class="card">
+          <h3>🐾 Animals</h3>
+          <p>Discovering wildlife species, animal behavior, and living creatures of all kinds.</p>
+        </div>
+
+        <div class="card">
+          <h3>🌿 Plants</h3>
+          <p>Exploring botany, nature trails, and watching unique plants grow.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <hr style="margin: 40px 0; border: none; border-top: 1px solid #dee2e6;" />
+
+    <section id="gallery">
+      <h2>Photo Gallery</h2>
+      <p>Here are some photos of my projects and collections!</p>
+      <div class="gallery">
+        <!-- To add real pictures, replace these divs with: <img src="picture_name.jpg" alt="Description"> -->
+        <div class="gallery-item">Shell Collection [Add Image]</div>
+        <div class="gallery-item">Art Project [Add Image]</div>
+        <div class="gallery-item">Plant / Garden [Add Image]</div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© Created by Alon Hillel | Built with HTML & CSS</p>
+  </footer>
+
+</body>
+</html>
